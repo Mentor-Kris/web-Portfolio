@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kris Portfolio</title>
+
+  <!-- ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- GOOGLE FONT -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS FILE -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<style>
+  .icons {
+  margin-top: 25px;
+}
+
+/* ICON STYLE */
+.icons a {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 10px;
+  font-size: 22px;
+  border-radius: 12px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+/* ORIGINAL COLORS */
+.icons a:nth-child(1) {
+  color: #E1306C; /* Instagram */
+  background: rgba(225, 48, 108, 0.1);
+}
+
+.icons a:nth-child(2) {
+  color: #000; /* GitHub */
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.icons a:nth-child(3) {
+  color: #0077b5; /* LinkedIn */
+  background: rgba(0, 119, 181, 0.1);
+}
+
+/* HOVER EFFECT 🔥 */
+.icons a:hover {
+  transform: translateY(-8px) scale(1.1);
+}
+
+/* BRAND HOVER COLORS */
+.icons a:nth-child(1):hover {
+  background: #E1306C;
+  color: white;
+  box-shadow: 0 8px 25px rgba(225, 48, 108, 0.5);
+}
+
+.icons a:nth-child(2):hover {
+  background: #000;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+}
+
+.icons a:nth-child(3):hover {
+  background: #0077b5;
+  color: white;
+  box-shadow: 0 8px 25px rgba(0, 119, 181, 0.5);
+}
+.logo {
+  font-size: 28px;
+  font-weight: 700;
+  color: #000;
+  position: relative;
+  cursor: pointer;
+  letter-spacing: 2px;
+  transition: 0.3s ease;
+}
+
+/* Hover Glow Effect */
+.logo:hover {
+  color: #007bff;
+  text-shadow: 0 0 10px rgba(0, 123, 255, 0.6);
+}
+
+/* Underline Animation */
+.logo::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0%;
+  height: 2px;
+  background: #007bff;
+  transition: 0.4s ease;
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+.logo span {
+  display: inline-block;
+  font-size: 32px;
+  font-weight: 800;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: reveal 0.5s forwards;
+}
+
+.logo span:nth-child(1) {
+  animation-delay: 0.2s;
+}
+.logo span:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+@keyframes reveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<body>
+  <div class="cursor"></div>
+
+<div class="container">
+
+  <!-- NAVBAR -->
+  <nav>
+   <div class="logo">
+  <span>K</span><span>B</span>
+</div>
+
+    <ul>
+      <li><a href="about.html">About Me</a></li>
+      <li><a href="skills.html">Skills</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="results.html">Results</a></li>
+      <li><a href="certificates.html">Certificates</a></li>
+      <li><a href="feedback.html">Feedback</a></li>
+    </ul>
+
+    <!-- UPDATED BUTTON -->
+    <button onclick="window.location.href='contact.html'" class="btn">
+      Contact Me
+    </button>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <div class="hero">
+
+    <!-- LEFT SIDE -->
+    <div class="left">
+      <p class="intro">Hi, I am</p>
+
+      <h1>Kris Bhanderi</h1>
+
+      <h3>Engineering Student</h3>
+
+      <!-- SOCIAL ICONS -->
+      <div class="icons">
+
+        <!-- INSTAGRAM -->
+        <a href="https://instagram.com/K_r_i_s_2.0" target="_blank">
+          <i class="fab fa-instagram"></i>
+        </a>
+
+        <!-- GITHUB -->
+        <a href="https://github.com/Mentor-Kris" target="_blank">
+          <i class="fab fa-github"></i>
+        </a>
+
+        <!-- LINKEDIN -->
+        <a href="https://www.linkedin.com/in/kris-bhanderi/" target="_blank">
+          <i class="fab fa-linkedin"></i>
+        </a>
+
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right">
+      <img src="image.png" alt="Kris Image">
+    </div>
+
+  </div>
+
+</div>
+<script>
+const cursor = document.querySelector(".cursor");
+
+document.addEventListener("mousemove", (e) => {
+  cursor.style.top = e.clientY + "px";
+  cursor.style.left = e.clientX + "px";
+});
+
+/* HOVER EFFECT */
+document.querySelectorAll("a, button").forEach(el => {
+  el.addEventListener("mouseenter", () => {
+    cursor.style.transform = "translate(-50%, -50%) scale(2)";
+    cursor.style.background = "rgba(59,130,246,0.2)";
+  });
+
+  el.addEventListener("mouseleave", () => {
+    cursor.style.transform = "translate(-50%, -50%) scale(1)";
+    cursor.style.background = "transparent";
+  });
+});
+</script>
+</body>
+</html>
